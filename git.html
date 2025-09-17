@@ -1,0 +1,202 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Responsive Demo — Single File</title>
+  <meta name="description" content="A clean, responsive single-file HTML demo with small interactivity." />
+  <style>
+    :root{
+      --bg:#0f1724; /* deep navy */
+      --card:#0b1220;
+      --muted:#98a0b3;
+      --accent:#7c3aed;
+      --glass: rgba(255,255,255,0.03);
+      --radius:14px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#071024 0%, #0e1726 100%);color:#e6eef8}
+    .container{max-width:1100px;margin:28px auto;padding:20px}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:700;color:white}
+    nav a{color:var(--muted);text-decoration:none;margin-left:14px}
+    nav a:hover{color:#fff}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;margin-top:28px}
+    .card{background:var(--card);padding:20px;border-radius:var(--radius);box-shadow:0 6px 30px rgba(3,6,15,0.6);}
+
+    .headline{font-size:28px;margin:0 0 12px}
+    .lead{color:var(--muted);line-height:1.6}
+
+    .features{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+    .feature{background:var(--glass);padding:12px;border-radius:12px}
+    .feature h4{margin:0 0 6px}
+
+    .cta{display:flex;gap:10px;margin-top:16px}
+    .btn{padding:10px 16px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),#06b6d4);color:#041024}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    form input, form textarea{width:100%;padding:10px;margin-top:8px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    form label{font-size:13px;color:var(--muted)}
+
+    .preview{padding:14px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));min-height:200px}
+
+    footer{margin:30px 0 10px;color:var(--muted);text-align:center}
+
+    /* responsive */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr}
+      nav{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">SD</div>
+        <div>
+          <strong>SiteDemo</strong><br>
+          <small style="color:var(--muted)">single-file HTML template</small>
+        </div>
+      </div>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#try">Try it</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <section class="card">
+        <h1 class="headline">Beautiful, simple, responsive HTML</h1>
+        <p class="lead">A compact single-file starter: responsive layout, subtle glass cards, small JS demo, and an interactive preview. Drop this into a file named <code>index.html</code> and open in your browser.</p>
+
+        <div id="features" class="features">
+          <div class="feature">
+            <h4>Responsive</h4>
+            <p class="muted">Grid that adapts from two columns to a single column on mobile.</p>
+          </div>
+          <div class="feature">
+            <h4>Accessible</h4>
+            <p class="muted">Clear focus styles, readable sizes, and semantic markup.</p>
+          </div>
+          <div class="feature">
+            <h4>Interactive</h4>
+            <p class="muted">Live preview updates as you type into the editor to the right.</p>
+          </div>
+          <div class="feature">
+            <h4>Extendable</h4>
+            <p class="muted">Easy to add your own sections, components, or frameworks.</p>
+          </div>
+        </div>
+
+        <div class="cta">
+          <button class="btn btn-primary" id="loadSample">Load sample content</button>
+          <button class="btn btn-ghost" id="reset">Reset</button>
+        </div>
+
+      </section>
+
+      <aside class="card">
+        <h3 style="margin-top:0">Try it — live preview</h3>
+        <label for="code">HTML snippet</label>
+        <textarea id="code" rows="8">&lt;h2&gt;Hello world&lt;/h2&gt;
+&lt;p&gt;This content was typed into the editor — it updates the preview below.&lt;/p&gt;</textarea>
+
+        <div style="margin-top:10px;display:flex;gap:8px">
+          <button class="btn btn-primary" id="render">Render</button>
+          <button class="btn btn-ghost" id="openWindow">Open preview in new tab</button>
+        </div>
+
+        <div id="previewWrapper" style="margin-top:12px">
+          <div class="preview" id="preview" tabindex="0">
+            <!-- live preview rendered here -->
+            <h2>Hello world</h2>
+            <p>This content was typed into the editor — it updates the preview below.</p>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <section class="card" id="contact" style="margin-top:22px">
+      <h3 style="margin-top:0">Contact</h3>
+      <form onsubmit="event.preventDefault();handleSubmit();">
+        <label for="name">Name</label>
+        <input id="name" placeholder="Your name" />
+
+        <label for="message">Message</label>
+        <textarea id="message" rows="4" placeholder="Short message"></textarea>
+
+        <div style="margin-top:12px;display:flex;gap:10px">
+          <button class="btn btn-primary" type="submit">Send</button>
+          <button class="btn btn-ghost" type="button" onclick="clearContact()">Clear</button>
+        </div>
+      </form>
+    </section>
+
+    <footer>
+      Built with ❤️ — open the file and edit freely.
+    </footer>
+  </div>
+
+  <script>
+    // Small interactive behaviors
+    const codeEl = document.getElementById('code');
+    const previewEl = document.getElementById('preview');
+    const renderBtn = document.getElementById('render');
+    const loadBtn = document.getElementById('loadSample');
+    const resetBtn = document.getElementById('reset');
+    const openBtn = document.getElementById('openWindow');
+
+    function renderPreview(){
+      // sanitize very loosely: disallow <script> tags from being injected by replacing them
+      const raw = codeEl.value.replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '');
+      previewEl.innerHTML = raw;
+    }
+
+    renderBtn.addEventListener('click', renderPreview);
+    codeEl.addEventListener('input', () => {
+      // live update with a small debounce
+      window.clearTimeout(codeEl._t);
+      codeEl._t = setTimeout(renderPreview, 250);
+    });
+
+    loadBtn.addEventListener('click', () => {
+      codeEl.value = `&lt;h2&gt;Sample section&lt;/h2&gt;\n&lt;p&gt;You can put headings, images, lists, tables — anything valid HTML.&lt;/p&gt;\n&lt;ul&gt;\n  &lt;li&gt;Fast to edit&lt;/li&gt;\n  &lt;li&gt;Works offline in your browser&lt;/li&gt;\n&lt;/ul&gt;`;
+      renderPreview();
+    });
+
+    resetBtn.addEventListener('click', () => {
+      codeEl.value = '';
+      renderPreview();
+    });
+
+    openBtn.addEventListener('click', () => {
+      const win = window.open('', '_blank');
+      win.document.write(previewEl.innerHTML);
+      win.document.close();
+    });
+
+    function handleSubmit(){
+      const name = document.getElementById('name').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !message){
+        alert('Please enter name and message.');
+        return;
+      }
+      alert('Thanks, ' + name + '! Your message was (pretend) sent.');
+      clearContact();
+    }
+    function clearContact(){
+      document.getElementById('name').value = '';
+      document.getElementById('message').value = '';
+    }
+  </script>
+</body>
+</html>
